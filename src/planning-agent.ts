@@ -6,16 +6,16 @@ import { createModels } from '@earendil-works/pi-ai';
 import type { Api, Model } from '@earendil-works/pi-ai';
 import { openrouterProvider } from '@earendil-works/pi-ai/providers/openrouter';
 import { obj } from '@earendil-works/pi-schema';
-import { buildLocalPortfolio } from './planning-candidates.ts';
+import { availablePlanningTracks, buildLocalPortfolio } from './planning-candidates.ts';
 import { activeRequests, assessQaCheck, simulatePlan } from './planning-simulator.ts';
 import { comparePlans } from './planning-comparison.ts';
-import { evidenceParameters, finalizeSideChat, inspectPlaytestEvidence, sideChatEvidence } from './planning-side-chat.ts';
+import { evidenceParameters, finalizeSideChat, inspectPlaytestEvidence, resolveSideChat, sideChatEvidence } from './planning-side-chat.ts';
 import type { PlanApprovals, PlanReview, Reply } from './planning-side-chat.ts';
 import type { Simulation } from './planning-simulator.ts';
 import { candidateSchema } from './planning-types.ts';
 import type { PlanningState } from './planning-types.ts';
 
-const defaultModel = 'openai/gpt-6.1-terra';
+const defaultModel = 'deepseek/deepseek-v4.1-flash';
 const simulationLimit = 5;
 const planningInspectionLimit = 3;
 const turnLimit = 10;
@@ -32,6 +32,7 @@ const instructions = [
   'For drafting or replanning, use simulate_plan for at least two different candidate plans. Read the diagnostics and revise. Use up to five simulations, then finish_comparison.',
   'Use exact source IDs. Groups run in parallel; steps within a group run serially. List each player once. Repeat a required shared opening as the first route of every group. Include an opening-only group for players without a follow-up.',
   'A route starts with load. Use continue only when the catalog allows it from the prior endpoint. Follow-up seats are limited per group and each question has a separate eligible minimum.',
+  'Use the routeOptions in the input to find route step sequences that support the research requests. These are checked against the route catalog and booking structure. Assign eligible booked players and the intended research request IDs to groups, then use the simulator to check the whole plan against QA, time and exposure. The roster and QA summary are already in the input, so simulate directly when those facts are sufficient.',
   'Avoid asking participants to visit unrelated routes. Record questions only on tracks that expose them. Compare alternatives with distinct coverage, continuity, or time, rather than permutations of the same people.',
   'Application code ranks plans and writes the recommendation from the winner. Call finish_comparison when the candidate search is done. When two equally ranked first-exposure questions cannot both reach their minimum and there is no source priority, ask which question takes priority.',
   'Use inspect_playtest_evidence to read a study’s exact booked QA, a Production message, or an approved carryover reason. For requests to verify evidence before drafting, inspect the requested sources before your first simulation. Planning has a budget of three evidence reads. The brief includes IDs and readiness summaries. Call finish_comparison by itself after reading the candidate results.',
@@ -98,6 +99,9 @@ export async function runPlanningLoop(state: PlanningState, question: string, op
     question, approvals: options.planApprovals,
     plan: options.currentPlan && options.currentPlanReview ? { simulation: options.currentPlan, review: options.currentPlanReview } : undefined,
   };
+  const directReply = planning ? undefined : resolveSideChat(state, question, { kind: 'general', text: '' },
+    evidenceContext.approvals, evidenceContext.plan);
+  const directFactQuestion = directReply?.status === 'verified' || directReply?.status === 'insufficient-evidence';
   const inspectTool: AgentTool<typeof evidenceParameters> = {
     name: 'inspect_playtest_evidence', label: 'Inspect playtest evidence',
     description: 'Read playtest facts and source records for QA, Production chat, carryover, bookings, or a plan in view.',
@@ -155,7 +159,10 @@ export async function runPlanningLoop(state: PlanningState, question: string, op
   const asOf = Date.parse(session.planningAsOf);
   const builds = state.engineering.builds.filter(({ packagedAt }) => Date.parse(packagedAt) <= asOf);
   const agent = new Agent({
-    initialState: { systemPrompt: instructions, model, tools: [inspectTool, simulateTool, finishTool] },
+    initialState: {
+      systemPrompt: directFactQuestion ? instructions + '\nThis is a direct playtest fact question. Read the appropriate evidence if needed, then reply in a normal assistant message.' : instructions,
+      model, tools: directFactQuestion ? [inspectTool] : [inspectTool, simulateTool, finishTool],
+    },
     toolExecution: 'sequential',
     getApiKey,
     streamFn: (selected, context, streamOptions) => {
@@ -168,7 +175,8 @@ export async function runPlanningLoop(state: PlanningState, question: string, op
       const toolChoice = model.api === 'anthropic-messages'
         ? requestedTool ? { type: 'tool', name: requestedTool } : { type: planning ? 'any' : 'auto' }
         : requestedTool ? { type: 'function', function: { name: requestedTool } } : planning ? 'required' : 'auto';
-      return { ...(payload as Record<string, unknown>), tool_choice: toolChoice, provider: { require_parameters: true } };
+      return { ...(payload as Record<string, unknown>), tool_choice: toolChoice, provider: { require_parameters: true },
+        ...(model.id.startsWith('deepseek/') ? { parallel_tool_calls: false } : {}) };
     },
     beforeToolCall: async ({ assistantMessage, toolCall }) => {
       if (toolCalls > toolCallLimit) return { block: true, reason: 'Tool call budget reached.' };
@@ -219,9 +227,9 @@ export async function runPlanningLoop(state: PlanningState, question: string, op
     if (event.type === 'tool_execution_start') {
       toolCalls += 1;
       if (event.toolName === inspectTool.name) inspections += 1;
-      if (event.toolName === simulateTool.name) planning = true;
+      if (event.toolName === simulateTool.name && !directFactQuestion) planning = true;
       if (toolCalls > toolCallLimit) return;
-      if (event.toolName === simulateTool.name && attempts < simulationLimit) {
+      if (event.toolName === simulateTool.name && !directFactQuestion && attempts < simulationLimit) {
         report?.({ stage: 'simulating', candidate: attempts + 1 });
       } else if (event.toolName === inspectTool.name) {
         report?.({ stage: 'inspecting-evidence' });
@@ -252,6 +260,9 @@ export async function runPlanningLoop(state: PlanningState, question: string, op
         ({ id, author, role, moderatorRequestId: moderatorQuestion?.requestId })),
       carryover: state.production.carryover?.map(({ requestId, title, revision }) => ({ requestId, title, sourceId: 'PLAN-' + revision })),
       savedPlan: state.production.priorPlan, routes: state.routes,
+      routeOptions: directFactQuestion ? undefined : availablePlanningTracks(state).map(({ steps, requests: supported }) => ({
+        steps, requestIds: supported.map(({ id }) => id),
+      })),
       builds, engineering: state.engineering.tickets.filter(({ id }) =>
         requests.some((request) => request.relevantTicketIds.includes(id))),
       qa: {

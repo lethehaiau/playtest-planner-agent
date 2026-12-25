@@ -4,7 +4,7 @@ An interview demo for a fictional game studio. The QA lead compares plans for a 
 
 ## Run the planner
 
-Use Node.js 22.19 or newer. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` for live chat and comparisons. The default model is `openai/gpt-6.1-terra`. Set `OPENROUTER_MODEL` to override it with a compatible model available in your environment. **Session → Compare locally** uses the same simulator and works offline.
+Use Node.js 22.19 or newer. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` for live chat and comparisons. The default model is `deepseek/deepseek-v4.1-flash`. Set `OPENROUTER_MODEL` to override it with a compatible model available in your environment. **Session → Compare locally** uses the same simulator and works offline.
 
 ```sh
 npm ci
@@ -32,7 +32,7 @@ npm run eval:planning -- --tools
 npm run typecheck
 ```
 
-The [fixture guide](eval/planning/README.md) describes the ten cases and the scoring policy. The [simulator](src/planning-simulator.ts) checks structured candidates. The [Pi agent](src/planning-agent.ts) submits alternatives and reads their scores and diagnostics before ending the run. The app ranks the candidates and builds the explanation from the winner and its evidence. The exposure buffer measures how many scheduled observations the plan can lose before falling below a target.
+The [fixture guide](eval/planning/README.md) describes the ten cases and the scoring policy. The [simulator](src/planning-simulator.ts) checks structured candidates. The [Pi agent](src/planning-agent.ts) receives route-step options derived from the current catalog and brief, chooses player groups and study assignments, submits alternatives, and reads their diagnostics. The app ranks the checked candidates and explains the winner. The exposure buffer measures how many scheduled observations the plan can lose before falling below a target.
 
 In side chat, expand **Sources** to see the records behind an answer. The app reads QA readiness, Production instructions, approvals, carryover, and planning figures from source records. It checks fact references and source IDs before displaying the reply. If a live planning request reaches its run limits, the app labels and displays a locally checked comparison. If the provider is unavailable, use **Session → Compare locally** or configure a compatible model through `OPENROUTER_MODEL`.
 

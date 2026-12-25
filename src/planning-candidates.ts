@@ -20,18 +20,24 @@ function routeSequences(state: PlanningState): Steps[] {
   ];
 }
 
+export function availablePlanningTracks(state: PlanningState) {
+  return routeSequences(state).flatMap((steps) => {
+    const { issues, requests } = describeTrack(state, steps);
+    return issues.length || !requests.length ? [] : [{ steps, requests }];
+  });
+}
+
 export function buildLocalPortfolio(state: PlanningState) {
   const { session, participants } = state.production;
   const preference = session.parallelFollowup?.preferredRequestIdIfShortOnPlayers;
   const results: ReturnType<typeof simulatePlan>[] = [];
+  const availableTracks = availablePlanningTracks(state);
   let sequence = 0;
   for (const buildId of session.allowedBuildIds) {
     const fallback = buildId === session.candidateBuildId ? undefined : state.qa.fallbackApprovals.find(
       (entry) => entry.buildId === buildId && entry.configurationId === session.configurationId);
-    const tracks = routeSequences(state).flatMap((steps) => {
-      const track = describeTrack(state, steps);
-      if (track.issues.length) return [];
-      const allowed = track.requests.filter(({ id }) => !fallback || fallback.requestIds.includes(id));
+    const tracks = availableTracks.flatMap(({ steps, requests }) => {
+      const allowed = requests.filter(({ id }) => !fallback || fallback.requestIds.includes(id));
       // Keep the full set and individual questions so a conditional feature can be deferred.
       return [allowed, ...allowed.map((request) => [request])].filter((requests) => requests.length).map((requests) => ({
         steps, requests, eligible: session.participantIds.filter((id) =>

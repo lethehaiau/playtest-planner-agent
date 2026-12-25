@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createAssistantMessageEventStream, getCurrentSystemPrompt, getCurrentTools } from '@earendil-works/pi-ai';
 import type { Api, Model, ToolCall } from '@earendil-works/pi-ai';
 import { runLocalPlanner, runPlanningLoop } from '../../src/planning-agent.ts';
+import { availablePlanningTracks } from '../../src/planning-candidates.ts';
 import { loadPlanningCase } from '../../src/planning-scenarios.ts';
 import { inspectPlaytestEvidence } from '../../src/planning-side-chat.ts';
 
@@ -16,6 +17,10 @@ type Turn = Call[] | string;
 
 export async function gradeTools() {
   const { state } = loadPlanningCase('09-replan-after-cancellation').turns[0];
+  const healingTrack = availablePlanningTracks(state).find(({ requests }) => requests.some(({ id }) => id === 'RQ-HEALING-STASH'));
+  assert.deepEqual(healingTrack?.steps, [
+    { routeId: 'route-market-relay', entry: 'load' }, { routeId: 'route-inventory', entry: 'load' },
+  ]);
   const { best, alternatives } = runLocalPlanner(state);
   assert(best && alternatives.length >= 2);
   const simulate = (index: number): Call => ({ name: 'simulate_plan', arguments: alternatives[index].plan });
@@ -26,17 +31,19 @@ export async function gradeTools() {
   async function script(question: string, forcePlan: boolean, next: (turn: number) => Turn, selectedModel = model) {
     let calls = 0;
     const toolChoices: unknown[] = [];
+    const parallelChoices: unknown[] = [];
+    const offeredTools: string[][] = [];
     const prompts: string[] = [];
     const readResults: string[] = [];
     const result = await runPlanningLoop(state, question, { forcePlan }, {
       model: selectedModel,
       streamFn: async (selected, context, options) => {
         const stream = createAssistantMessageEventStream();
-        const request = await options?.onPayload?.({}, selected) as { tool_choice?: unknown } | undefined;
+        const request = await options?.onPayload?.({}, selected) as { tool_choice?: unknown; parallel_tool_calls?: boolean } | undefined;
         toolChoices.push(request?.tool_choice);
+        parallelChoices.push(request?.parallel_tool_calls);
         prompts.push(getCurrentSystemPrompt(context.messages));
-        assert.deepEqual(getCurrentTools(context.messages).map(({ name }) => name),
-          ['inspect_playtest_evidence', 'simulate_plan', 'finish_comparison']);
+        offeredTools.push(getCurrentTools(context.messages).map(({ name }) => name));
         for (const message of context.messages) {
           if (message.role === 'toolResult' && message.toolName === 'inspect_playtest_evidence') {
             readResults.push(...message.content.flatMap((part) => part.type === 'text' ? [part.text] : []));
@@ -53,7 +60,7 @@ export async function gradeTools() {
         return stream;
       },
     });
-    return { result, calls, toolChoices, prompts, readResults };
+    return { result, calls, toolChoices, parallelChoices, offeredTools, prompts, readResults };
   }
 
   const planTurns: Turn[] = [[finish], [finish, simulate(0)], [simulate(0)], [simulate(1)], 'Here is the plan.', [finish]];
@@ -65,6 +72,7 @@ export async function gradeTools() {
   assert.equal(mixed.result.trace.filter((step) => step.startsWith('simulate_plan ·')).length, 2);
   assert(mixed.result.trace.some((step) => step.startsWith('Assistant reply declined')));
   assert(mixed.toolChoices.every((choice) => choice === 'required'));
+  assert.deepEqual(mixed.offeredTools[0], ['inspect_playtest_evidence', 'simulate_plan', 'finish_comparison']);
 
   const malformed = await script('Draft the playtest plan.', true, () => [
     { name: 'simulate_plan', arguments: {} }, { name: 'simulate_plan', arguments: {} },
@@ -106,6 +114,8 @@ export async function gradeTools() {
   assert.deepEqual(greeting.toolChoices, ['auto']);
   assert(greeting.result.kind === 'answer' && greeting.result.status === 'general');
   assert.deepEqual(greeting.result.evidence, []);
+  const deepseekGreeting = await script('Hi!', false, () => 'Hi!', { ...model, id: 'deepseek/scripted' });
+  assert.deepEqual(deepseekGreeting.parallelChoices, [false]);
 
   const bookingId = state.production.session.id;
   const inspection = await script('How many players are booked?', false, (turn) => turn === 0 ? [roster] :
@@ -114,8 +124,16 @@ export async function gradeTools() {
   assert(inspection.result.kind === 'answer' && inspection.result.status === 'verified');
   assert.equal(inspection.result.note, '8 players are booked for this session.');
   assert.deepEqual(inspection.result.evidence.map(({ id }) => id), [bookingId]);
+  assert.deepEqual(inspection.offeredTools[0], ['inspect_playtest_evidence']);
   assert.match(inspection.readResults[0], /8 players are booked.*\[\[fact:1\]\]/);
   assert.match(inspection.result.trace[1], /Assistant reply.*verified/);
+
+  const misrouted = await script('How many players are booked?', false, (turn) =>
+    turn === 0 ? [simulate(0)] : 'Nine players are booked. [[' + bookingId + ']]');
+  assert.deepEqual(misrouted.toolChoices, ['auto', 'auto']);
+  assert(misrouted.result.kind === 'answer' && misrouted.result.status === 'verified');
+  assert.equal(misrouted.result.note, '8 players are booked for this session.');
+  assert(misrouted.result.trace.includes('Tool call rejected · simulate_plan'));
 
   const headcount = await script('Headcount?', false, (turn) => turn === 0 ? [roster] : '[[fact:1]]');
   assert(headcount.result.kind === 'answer' && headcount.result.status === 'verified');
