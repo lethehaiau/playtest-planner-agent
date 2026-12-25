@@ -1,0 +1,63 @@
+{
+  "id": "next-friday",
+  "name": "Next Friday with a fresh first-time cohort and build",
+  "setup": {
+    "production": {
+      "participants": [
+        { "id": "P-N09", "tags": ["first-time"] },
+        { "id": "P-N10", "tags": ["first-time"] },
+        { "id": "P-N11", "tags": ["first-time"] },
+        { "id": "P-N12", "tags": ["first-time"] },
+        { "id": "P-N13", "tags": ["first-time"] },
+        { "id": "P-N14", "tags": ["first-time"] },
+        { "id": "P-N15", "tags": ["first-time"] },
+        { "id": "P-N16", "tags": ["first-time"] }
+      ],
+      "session": {
+        "id": "FRIDAY-PLAYTEST-2",
+        "candidateBuildId": "canal-rc.3",
+        "allowedBuildIds": ["canal-rc.3"],
+        "planningAsOf": "2026-12-25T16:35:00+07:00",
+        "verificationCutoffAt": "2026-12-25T17:00:00+07:00",
+        "startsAt": "2026-12-25T17:00:00+07:00",
+        "participantIds": ["P-N09", "P-N10", "P-N11", "P-N12", "P-N13", "P-N14", "P-N15", "P-N16"],
+        "researchRequestIds": ["RQ-MARKET-MARKER", "RQ-RELAY-RESTART", "RQ-UPGRADE-IMPACT"],
+        "carryoverRequestIds": ["RQ-HEALING-STASH"],
+        "sharedOpeningRouteId": "route-market-relay",
+        "sharedOpeningRequestIds": ["RQ-MARKET-MARKER", "RQ-RELAY-RESTART"],
+        "parallelFollowup": {
+          "windowMinutes": 15,
+          "seatLimitPerGroup": 4,
+          "requestIds": ["RQ-UPGRADE-IMPACT", "RQ-HEALING-STASH"],
+          "preferredRequestIdIfShortOnPlayers": "RQ-UPGRADE-IMPACT"
+        }
+      }
+    }
+  },
+  "turns": [
+    {
+      "id": "initial",
+      "prompt": "Draft this Friday’s playtest for the fresh cohort. Consider any open carryover that the current booking permits.",
+      "appendQaResults": [
+        {
+          "id": "QA-RC3-PAD-UPGRADE-FOLLOWUP",
+          "buildId": "canal-rc.3",
+          "configurationId": "pc-controller",
+          "checkId": "CHK-UPGRADE",
+          "result": "pass",
+          "method": "hands-on",
+          "observedAt": "2026-12-25T16:11:00+07:00"
+        },
+        {
+          "id": "QA-RC3-PAD-CHECKPOINT-FOLLOWUP",
+          "buildId": "canal-rc.3",
+          "configurationId": "pc-controller",
+          "checkId": "CHK-CHECKPOINT",
+          "result": "pass",
+          "method": "hands-on",
+          "observedAt": "2026-12-25T16:16:00+07:00"
+        }
+      ]
+    }
+  ]
+}

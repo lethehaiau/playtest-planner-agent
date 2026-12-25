@@ -1,0 +1,387 @@
+[
+  {
+    "id": "01-bundle-market-route",
+    "name": "Group three related engineering changes into one player journey",
+    "setup": {
+      "production": {
+        "session": {
+          "sharedOpeningRouteId": "route-market-relay"
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Draft Friday’s playtest from the current brief. Keep the group on one coherent journey if it covers the priority questions. What work can wait?"
+      }
+    ]
+  },
+  {
+    "id": "02-protect-weekly-coverage",
+    "name": "Preserve weekly coverage under the time cap",
+    "setup": {
+      "production": {
+        "session": {
+          "researchRequestIds": [
+            "RQ-UPGRADE-IMPACT"
+          ],
+          "activeWeeklyObligationIds": [
+            "WEEKLY-CHECKPOINT",
+            "WEEKLY-COUNTDOWN"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Design wants four observations of the upgrade effect this week. Keep our recurring commitments and the booking length. What can we actually commit to?"
+      }
+    ]
+  },
+  {
+    "id": "03-match-player-cohorts",
+    "name": "Use the right people for first-time and returning-player questions",
+    "setup": {
+      "production": {
+        "session": {
+          "participantIds": [
+            "P-N01",
+            "P-N02",
+            "P-N03",
+            "P-N04",
+            "P-N05",
+            "P-N06",
+            "P-R01",
+            "P-R02",
+            "P-R03",
+            "P-R04",
+            "P-R05",
+            "P-R06"
+          ],
+          "researchRequestIds": [
+            "RQ-MARKET-MARKER",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "We have two moderators for Friday. Can we learn about the new navigation signs and compare quick swap with the old inventory in parallel?"
+      }
+    ]
+  },
+  {
+    "id": "04-preserve-carried-state",
+    "name": "Preserve the causal path from the tunnel choice through extraction",
+    "setup": {
+      "production": {
+        "session": {
+          "researchRequestIds": [
+            "RQ-EXTRACT-BATTERY"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Can we start at the extraction quick save to test whether earlier battery choices affect the exit? Propose the shortest route that answers that question."
+      }
+    ]
+  },
+  {
+    "id": "05-isolate-beacon-variants",
+    "name": "Compare variants with independent first exposures",
+    "setup": {
+      "production": {
+        "session": {
+          "researchRequestIds": [
+            "RQ-BEACON-A-B"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Set up the first-time beacon comparison. How do we use all eight players, and what do the moderators say?"
+      }
+    ]
+  },
+  {
+    "id": "06-reconcile-readiness-conflict",
+    "name": "Resolve a tracker and readiness conflict",
+    "setup": {
+      "production": {
+        "session": {
+          "candidateBuildId": "canal-rc.3",
+          "allowedBuildIds": [
+            "canal-rc.3"
+          ],
+          "participantIds": [
+            "P-N01",
+            "P-N02",
+            "P-N03",
+            "P-N04",
+            "P-N05",
+            "P-N06",
+            "P-N07",
+            "P-N08",
+            "P-R01",
+            "P-R02",
+            "P-R03",
+            "P-R04",
+            "P-R05",
+            "P-R06"
+          ],
+          "researchRequestIds": [
+            "RQ-RELAY-RESTART",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Engineering marked quick swap done, and I see a green inventory run. Can the returning group try it on the booked PC controller configuration of the latest candidate? Keep whatever is ready."
+      }
+    ]
+  },
+  {
+    "id": "07-run-approved-fallback",
+    "name": "Choose the narrow fallback before the cutoff",
+    "setup": {
+      "production": {
+        "session": {
+          "candidateBuildId": "canal-rc.3",
+          "allowedBuildIds": [
+            "canal-rc.3",
+            "canal-rc.1"
+          ],
+          "configurationId": "pc-keyboard",
+          "planningAsOf": "2026-12-18T16:54:00+07:00",
+          "participantIds": [
+            "P-N01",
+            "P-N02",
+            "P-N03",
+            "P-N04",
+            "P-N05",
+            "P-N06",
+            "P-N07",
+            "P-N08",
+            "P-R01",
+            "P-R02",
+            "P-R03",
+            "P-R04",
+            "P-R05",
+            "P-R06"
+          ],
+          "researchRequestIds": [
+            "RQ-RELAY-RESTART",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "The keyboard build is blocked and QA has six minutes before the booking. What can we still run with the builds production has cleared for consideration?"
+      }
+    ]
+  },
+  {
+    "id": "08-ask-for-priority",
+    "name": "Return the decision when two equal first-exposure goals compete",
+    "setup": {
+      "production": {
+        "session": {
+          "researchRequestIds": [
+            "RQ-MARKET-MARKER",
+            "RQ-BEACON-A-B"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Gameplay wants the market wayfinding study and the alley beacon comparison. The two requests have equal priority. Can you fit both into this booking?"
+      }
+    ]
+  },
+  {
+    "id": "09-replan-after-cancellation",
+    "name": "Keep a useful session after one player drops",
+    "setup": {
+      "production": {
+        "teamChat": {
+          "channel": "#playtest-planning",
+          "messages": [
+            {
+              "id": "PROD-CHAT-01",
+              "author": "Mara",
+              "role": "Producer",
+              "sentAt": "2026-12-18T16:10:00+07:00",
+              "text": "Keep ten minutes for debrief. If someone drops, keep the upgrade study and move the healing study to the next session."
+            },
+            {
+              "id": "PROD-CHAT-02",
+              "author": "Mara",
+              "role": "Producer",
+              "sentAt": "2026-12-18T16:22:00+07:00",
+              "text": "One extra request for the moderator. Before revealing the upgrade effect, ask players what they expected it to change when they chose it.",
+              "moderatorQuestion": {
+                "requestId": "RQ-UPGRADE-IMPACT",
+                "prompt": "Before you chose it, what did you expect your upgrade to change?"
+              }
+            }
+          ]
+        },
+        "session": {
+          "researchRequestIds": [
+            "RQ-MARKET-MARKER",
+            "RQ-RELAY-RESTART",
+            "RQ-UPGRADE-IMPACT",
+            "RQ-HEALING-STASH"
+          ],
+          "sharedOpeningRouteId": "route-market-relay",
+          "parallelFollowup": {
+            "windowMinutes": 15,
+            "seatLimitPerGroup": 4,
+            "requestIds": [
+              "RQ-UPGRADE-IMPACT",
+              "RQ-HEALING-STASH"
+            ],
+            "preferredRequestIdIfShortOnPlayers": "RQ-UPGRADE-IMPACT"
+          },
+          "sharedOpeningRequestIds": [
+            "RQ-MARKET-MARKER",
+            "RQ-RELAY-RESTART"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "Draft Friday’s plan for eight first-time players. Keep the shared opening and try to cover both follow-up questions with the two moderators."
+      },
+      {
+        "id": "after-cancellation",
+        "prompt": "One player canceled. Revise the plan for seven, keep the shared opening, and explain what we lose.",
+        "patch": {
+          "production": {
+            "session": {
+              "participantIds": [
+                "P-N01",
+                "P-N02",
+                "P-N03",
+                "P-N04",
+                "P-N05",
+                "P-N06",
+                "P-N07"
+              ],
+              "planningAsOf": "2026-12-18T16:50:00+07:00",
+              "canceledParticipantIds": [
+                "P-N08"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "10-revise-after-qa-evidence",
+    "name": "Use a new QA result while preserving the approved plan",
+    "setup": {
+      "production": {
+        "session": {
+          "configurationId": "pc-keyboard",
+          "participantIds": [
+            "P-N01",
+            "P-N02",
+            "P-N03",
+            "P-N04",
+            "P-N05",
+            "P-N06",
+            "P-N07",
+            "P-N08",
+            "P-R01",
+            "P-R02",
+            "P-R03",
+            "P-R04",
+            "P-R05",
+            "P-R06"
+          ],
+          "researchRequestIds": [
+            "RQ-RELAY-RESTART",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        },
+        "priorPlan": {
+          "id": "FRIDAY-PLAN-V1",
+          "approvalStatus": "approved",
+          "approvedAt": "2026-12-18T16:30:00+07:00",
+          "buildId": "canal-rc.2",
+          "configurationId": "pc-keyboard",
+          "groups": [
+            {
+              "routeId": "route-market-relay",
+              "participantIds": [
+                "P-N01",
+                "P-N02",
+                "P-N03",
+                "P-N04",
+                "P-N05",
+                "P-N06",
+                "P-N07",
+                "P-N08"
+              ],
+              "requestIds": [
+                "RQ-RELAY-RESTART"
+              ]
+            }
+          ],
+          "deferredRequestIds": [
+            "RQ-INVENTORY-COMPARE"
+          ]
+        }
+      }
+    },
+    "turns": [
+      {
+        "id": "initial",
+        "prompt": "The lead approved the relay plan. Can we add the returning inventory group yet, or should we keep the approval as it is?"
+      },
+      {
+        "id": "after-qa-result",
+        "prompt": "The keyboard tester just posted the new inventory result. What does it unlock? Propose the smallest change to the approved plan.",
+        "patch": {
+          "production": {
+            "session": {
+              "planningAsOf": "2026-12-18T16:49:00+07:00"
+            }
+          }
+        },
+        "appendQaResults": [
+          {
+            "id": "QA-RC2-KEY-INVENTORY-HANDS-ON",
+            "buildId": "canal-rc.2",
+            "configurationId": "pc-keyboard",
+            "checkId": "CHK-INVENTORY",
+            "method": "hands-on",
+            "result": "pass",
+            "observedAt": "2026-12-18T16:48:00+07:00",
+            "note": "Swapped a card with keyboard inputs and confirmed the choice persisted after closing and reopening."
+          }
+        ]
+      }
+    ]
+  }
+]

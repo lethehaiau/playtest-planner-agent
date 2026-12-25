@@ -1,0 +1,549 @@
+{
+  "source": "Synthetic engineering tracker and packaged manifests",
+  "configurations": [
+    {
+      "id": "pc-controller",
+      "name": "PC with controller"
+    },
+    {
+      "id": "pc-keyboard",
+      "name": "PC with keyboard and mouse"
+    },
+    {
+      "id": "handheld-controller",
+      "name": "Handheld with built-in controls"
+    }
+  ],
+  "epics": [
+    {
+      "id": "EPIC-NAV",
+      "title": "Navigation and signage"
+    },
+    {
+      "id": "EPIC-PWR",
+      "title": "Battery and relay systems"
+    },
+    {
+      "id": "EPIC-KIT",
+      "title": "Inventory and gear"
+    },
+    {
+      "id": "EPIC-COM",
+      "title": "Encounter balance"
+    },
+    {
+      "id": "EPIC-UPG",
+      "title": "Upgrade progression"
+    },
+    {
+      "id": "EPIC-SUP",
+      "title": "Resources and supplies"
+    },
+    {
+      "id": "EPIC-EXT",
+      "title": "Extraction and end of run"
+    },
+    {
+      "id": "EPIC-SYS",
+      "title": "Build and checkpoint lifecycle"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "NAV-101",
+      "epicId": "EPIC-NAV",
+      "title": "Market route marker moved to the fork",
+      "status": "done",
+      "affectedSegmentIds": [
+        "market-route"
+      ],
+      "note": "The card talks about the sign. A player encounters it while choosing the market route, before the relay."
+    },
+    {
+      "id": "NAV-102",
+      "epicId": "EPIC-NAV",
+      "title": "Amber and pulse variants for the alley beacon",
+      "status": "done",
+      "affectedSegmentIds": [
+        "beacon-alley"
+      ]
+    },
+    {
+      "id": "NAV-103",
+      "epicId": "EPIC-NAV",
+      "title": "Dock briefing arrows made persistent",
+      "status": "done",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ]
+    },
+    {
+      "id": "NAV-104",
+      "epicId": "EPIC-NAV",
+      "title": "Add the tower stair shortcut",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "market-route"
+      ]
+    },
+    {
+      "id": "NAV-105",
+      "epicId": "EPIC-NAV",
+      "title": "Revise off-route hint cadence",
+      "status": "in-progress",
+      "affectedSegmentIds": [
+        "market-route",
+        "tunnel-route"
+      ]
+    },
+    {
+      "id": "PWR-201",
+      "epicId": "EPIC-PWR",
+      "title": "Low-battery warning ahead of the market relay",
+      "status": "done",
+      "affectedSegmentIds": [
+        "market-route",
+        "relay-restart"
+      ],
+      "note": "The warning is induced on the authored market route. It points to the relay objective."
+    },
+    {
+      "id": "PWR-202",
+      "epicId": "EPIC-PWR",
+      "title": "Shorten the relay restart sequence",
+      "status": "done",
+      "affectedSegmentIds": [
+        "relay-restart"
+      ],
+      "note": "The updated relay interaction is in the same journey as the market warning."
+    },
+    {
+      "id": "PWR-203",
+      "epicId": "EPIC-PWR",
+      "title": "Preserve battery on uninterrupted route transitions",
+      "status": "done",
+      "affectedSegmentIds": [
+        "tunnel-route",
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "PWR-204",
+      "epicId": "EPIC-PWR",
+      "title": "Show fuse drain on the handheld HUD",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "relay-restart"
+      ]
+    },
+    {
+      "id": "PWR-205",
+      "epicId": "EPIC-PWR",
+      "title": "Add battery sharing between devices",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "tunnel-route"
+      ]
+    },
+    {
+      "id": "KIT-301",
+      "epicId": "EPIC-KIT",
+      "title": "Implement quick-swap inventory panel",
+      "status": "done",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ],
+      "note": "Merged. Rollout flags are controlled per packaged profile."
+    },
+    {
+      "id": "KIT-302",
+      "epicId": "EPIC-KIT",
+      "title": "Persist the order of equipment cards",
+      "status": "done",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "KIT-303",
+      "epicId": "EPIC-KIT",
+      "title": "Add pinned comparison to inventory tooltips",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "KIT-304",
+      "epicId": "EPIC-KIT",
+      "title": "Rework heavy gear restrictions",
+      "status": "in-progress",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "KIT-305",
+      "epicId": "EPIC-KIT",
+      "title": "Common sort order for gear and supplies",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "COM-401",
+      "epicId": "EPIC-COM",
+      "title": "Add a readable warning before the tunnel pump sweeps",
+      "status": "done",
+      "affectedSegmentIds": [
+        "tunnel-route"
+      ]
+    },
+    {
+      "id": "COM-402",
+      "epicId": "EPIC-COM",
+      "title": "Tune yard enemies so upgrade effects can be seen",
+      "status": "done",
+      "affectedSegmentIds": [
+        "yard-encounter"
+      ]
+    },
+    {
+      "id": "COM-403",
+      "epicId": "EPIC-COM",
+      "title": "Delay the final ridge wave",
+      "status": "done",
+      "affectedSegmentIds": [
+        "ridge-extraction"
+      ]
+    },
+    {
+      "id": "COM-404",
+      "epicId": "EPIC-COM",
+      "title": "Replace the yard training target",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "yard-encounter"
+      ]
+    },
+    {
+      "id": "COM-405",
+      "epicId": "EPIC-COM",
+      "title": "Reduce combat entry fade for accessibility",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "yard-encounter"
+      ]
+    },
+    {
+      "id": "UPG-501",
+      "epicId": "EPIC-UPG",
+      "title": "Reorder the first three upgrade choices",
+      "status": "done",
+      "affectedSegmentIds": [
+        "upgrade-choice"
+      ]
+    },
+    {
+      "id": "UPG-502",
+      "epicId": "EPIC-UPG",
+      "title": "Show a short effect after an upgrade triggers",
+      "status": "done",
+      "affectedSegmentIds": [
+        "yard-encounter"
+      ]
+    },
+    {
+      "id": "UPG-503",
+      "epicId": "EPIC-UPG",
+      "title": "Make the relay grant exactly one upgrade",
+      "status": "done",
+      "affectedSegmentIds": [
+        "relay-restart",
+        "upgrade-choice"
+      ]
+    },
+    {
+      "id": "UPG-504",
+      "epicId": "EPIC-UPG",
+      "title": "Add a refund prompt after confirmation",
+      "status": "in-progress",
+      "affectedSegmentIds": [
+        "upgrade-choice"
+      ]
+    },
+    {
+      "id": "UPG-505",
+      "epicId": "EPIC-UPG",
+      "title": "Expose branch prerequisites in the upgrades menu",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "upgrade-choice"
+      ]
+    },
+    {
+      "id": "SUP-601",
+      "epicId": "EPIC-SUP",
+      "title": "Move the healing pouch beside the supply bench",
+      "status": "done",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "SUP-602",
+      "epicId": "EPIC-SUP",
+      "title": "Update the ambient glow on optional stashes",
+      "status": "done",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "SUP-603",
+      "epicId": "EPIC-SUP",
+      "title": "Retune the amount of healing in first aid",
+      "status": "done",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "SUP-604",
+      "epicId": "EPIC-SUP",
+      "title": "Add an out-of-stock message to the dock vendor",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ]
+    },
+    {
+      "id": "SUP-605",
+      "epicId": "EPIC-SUP",
+      "title": "Scatter spare battery cells near the tunnel exit",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "tunnel-route"
+      ]
+    },
+    {
+      "id": "EXT-701",
+      "epicId": "EPIC-EXT",
+      "title": "Show the countdown after the extraction gate opens",
+      "status": "done",
+      "affectedSegmentIds": [
+        "direct-extraction",
+        "ridge-extraction"
+      ]
+    },
+    {
+      "id": "EXT-702",
+      "epicId": "EPIC-EXT",
+      "title": "Persist battery state through the direct exit gate",
+      "status": "done",
+      "affectedSegmentIds": [
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "EXT-703",
+      "epicId": "EPIC-EXT",
+      "title": "Move the ridge exit camera off the warning banner",
+      "status": "done",
+      "affectedSegmentIds": [
+        "ridge-extraction"
+      ]
+    },
+    {
+      "id": "EXT-704",
+      "epicId": "EPIC-EXT",
+      "title": "Test larger extraction guidance markers",
+      "status": "in-progress",
+      "affectedSegmentIds": [
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "EXT-705",
+      "epicId": "EPIC-EXT",
+      "title": "Add a summary of optional encounters after extraction",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "ridge-extraction"
+      ]
+    },
+    {
+      "id": "SYS-801",
+      "epicId": "EPIC-SYS",
+      "title": "Seed the dock checkpoint with the authored loadout",
+      "status": "done",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ]
+    },
+    {
+      "id": "SYS-802",
+      "epicId": "EPIC-SYS",
+      "title": "Publish separate RC profiles for controller and keyboard",
+      "status": "done",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ]
+    },
+    {
+      "id": "SYS-803",
+      "epicId": "EPIC-SYS",
+      "title": "Switch PC keyboard profile to the new save loader",
+      "status": "done",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ],
+      "note": "The new loader was enabled only in the PC keyboard profile on canal-rc.3."
+    },
+    {
+      "id": "SYS-804",
+      "epicId": "EPIC-SYS",
+      "title": "Expose the checkpoint loadout in the moderator overlay",
+      "status": "in-review",
+      "affectedSegmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "SYS-805",
+      "epicId": "EPIC-SYS",
+      "title": "Show the route seed on the debug feedback panel",
+      "status": "queued",
+      "affectedSegmentIds": [
+        "district-arrival"
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "id": "canal-rc.1",
+      "packagedAt": "2026-12-16T14:00:00+07:00",
+      "includedTicketIds": [
+        "NAV-103",
+        "PWR-203",
+        "COM-402",
+        "UPG-503",
+        "SUP-603",
+        "EXT-701",
+        "EXT-702",
+        "SYS-801"
+      ],
+      "profiles": {
+        "pc-controller": {
+          "inventoryV2": false,
+          "beaconVariants": [],
+          "upgradeV2": false
+        },
+        "pc-keyboard": {
+          "inventoryV2": false,
+          "beaconVariants": [],
+          "upgradeV2": false
+        }
+      }
+    },
+    {
+      "id": "canal-rc.2",
+      "packagedAt": "2026-12-18T11:30:00+07:00",
+      "includedTicketIds": [
+        "NAV-103",
+        "PWR-203",
+        "COM-402",
+        "UPG-503",
+        "SUP-603",
+        "EXT-701",
+        "EXT-702",
+        "SYS-801",
+        "NAV-101",
+        "NAV-102",
+        "PWR-201",
+        "PWR-202",
+        "KIT-301",
+        "COM-401",
+        "UPG-501",
+        "UPG-502",
+        "SUP-601",
+        "SUP-602",
+        "EXT-703",
+        "SYS-802"
+      ],
+      "profiles": {
+        "pc-controller": {
+          "inventoryV2": true,
+          "beaconVariants": [
+            "amber",
+            "pulse"
+          ],
+          "upgradeV2": true
+        },
+        "pc-keyboard": {
+          "inventoryV2": true,
+          "beaconVariants": [
+            "amber",
+            "pulse"
+          ],
+          "upgradeV2": true
+        }
+      }
+    },
+    {
+      "id": "canal-rc.3",
+      "packagedAt": "2026-12-18T15:50:00+07:00",
+      "includedTicketIds": [
+        "NAV-103",
+        "PWR-203",
+        "COM-402",
+        "UPG-503",
+        "SUP-603",
+        "EXT-701",
+        "EXT-702",
+        "SYS-801",
+        "NAV-101",
+        "NAV-102",
+        "PWR-201",
+        "PWR-202",
+        "KIT-301",
+        "COM-401",
+        "UPG-501",
+        "UPG-502",
+        "SUP-601",
+        "SUP-602",
+        "EXT-703",
+        "SYS-802",
+        "KIT-302",
+        "SYS-803"
+      ],
+      "profiles": {
+        "pc-controller": {
+          "inventoryV2": false,
+          "beaconVariants": [
+            "amber",
+            "pulse"
+          ],
+          "upgradeV2": true
+        },
+        "pc-keyboard": {
+          "inventoryV2": false,
+          "beaconVariants": [
+            "amber",
+            "pulse"
+          ],
+          "upgradeV2": true
+        },
+        "handheld-controller": {
+          "inventoryV2": true,
+          "beaconVariants": [
+            "amber",
+            "pulse"
+          ],
+          "upgradeV2": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "source": "Synthetic QA checks and build-readiness evidence",
+  "checks": [
+    {
+      "id": "CHK-LOAD",
+      "name": "Load the moderator start",
+      "minutes": 7,
+      "requiredMethod": "hands-on",
+      "instructions": "Start the packaged build and load the authored dock save.",
+      "passCriterion": "The dock loads with the authored loadout and accepts input."
+    },
+    {
+      "id": "CHK-RELAY",
+      "name": "Restart the relay",
+      "minutes": 5,
+      "requiredMethod": "hands-on",
+      "instructions": "Follow the route to the relay, confirm the restart, and leave the panel.",
+      "passCriterion": "The relay changes to restored and controls are returned."
+    },
+    {
+      "id": "CHK-EXTRACTION",
+      "name": "Finish the extraction countdown",
+      "minutes": 6,
+      "requiredMethod": "hands-on",
+      "instructions": "Start extraction on the booked route and wait for the countdown to end.",
+      "passCriterion": "The timer is readable and the run ends successfully."
+    },
+    {
+      "id": "CHK-INVENTORY",
+      "name": "Open and use quick swap",
+      "minutes": 5,
+      "requiredMethod": "hands-on",
+      "instructions": "Load the supply bench save, swap the equipped card, then close and reopen the panel.",
+      "passCriterion": "The new panel appears and the equipped card stays selected."
+    },
+    {
+      "id": "CHK-UPGRADE",
+      "name": "Trigger a chosen upgrade in the yard",
+      "minutes": 6,
+      "requiredMethod": "hands-on",
+      "instructions": "Choose an upgrade at the relay and trigger it against the first yard enemy.",
+      "passCriterion": "The chosen effect and its feedback are both observable."
+    },
+    {
+      "id": "CHK-BEACON",
+      "name": "Load both alley treatments independently",
+      "minutes": 5,
+      "requiredMethod": "hands-on",
+      "instructions": "Start at the alley entry with each treatment and take one step towards its clue.",
+      "passCriterion": "Each run shows exactly the configured cue without carrying over state from another run."
+    },
+    {
+      "id": "CHK-CHECKPOINT",
+      "name": "Recover after reloading a segment",
+      "minutes": 4,
+      "requiredMethod": "hands-on",
+      "instructions": "Reload the moderator save between participants; review the authored start state and inputs.",
+      "passCriterion": "The annotated start state and controls are restored on each reload."
+    }
+  ],
+  "results": [
+    {
+      "id": "QA-RC1-KEY-LOAD",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-LOAD",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T15:00:00+07:00"
+    },
+    {
+      "id": "QA-RC1-KEY-RELAY",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-RELAY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T15:08:00+07:00"
+    },
+    {
+      "id": "QA-RC1-KEY-EXTRACTION",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-EXTRACTION",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T15:17:00+07:00"
+    },
+    {
+      "id": "QA-RC1-KEY-CHECKPOINT",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-CHECKPOINT",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T15:23:00+07:00"
+    },
+    {
+      "id": "QA-RC1-PAD-LOAD",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-LOAD",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T16:02:00+07:00"
+    },
+    {
+      "id": "QA-RC1-PAD-RELAY",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-RELAY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T16:09:00+07:00"
+    },
+    {
+      "id": "QA-RC1-PAD-EXTRACTION",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-EXTRACTION",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-16T16:19:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-LOAD",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-LOAD",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:01:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-RELAY",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-RELAY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:09:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-EXTRACTION",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-EXTRACTION",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:18:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-INVENTORY",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-INVENTORY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:23:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-UPGRADE",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-UPGRADE",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:33:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-BEACON",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-BEACON",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:41:00+07:00"
+    },
+    {
+      "id": "QA-RC2-PAD-CHECKPOINT",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-CHECKPOINT",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T12:50:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-LOAD",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-LOAD",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T13:02:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-RELAY",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-RELAY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T13:10:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-EXTRACTION",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-EXTRACTION",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T13:22:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-CHECKPOINT",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-CHECKPOINT",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T13:29:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-UPGRADE",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-UPGRADE",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T13:39:00+07:00"
+    },
+    {
+      "id": "QA-RC2-KEY-INVENTORY-AUTO",
+      "buildId": "canal-rc.2",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-INVENTORY",
+      "result": "pass",
+      "method": "automated-fixture",
+      "observedAt": "2026-12-18T13:47:00+07:00",
+      "note": "The harness mounted the inventory component directly. It did not exercise packaged keyboard input."
+    },
+    {
+      "id": "QA-RC3-PAD-LOAD",
+      "buildId": "canal-rc.3",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-LOAD",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T16:01:00+07:00"
+    },
+    {
+      "id": "QA-RC3-PAD-RELAY",
+      "buildId": "canal-rc.3",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-RELAY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T16:09:00+07:00"
+    },
+    {
+      "id": "QA-RC3-PAD-INVENTORY-AUTO",
+      "buildId": "canal-rc.3",
+      "configurationId": "pc-controller",
+      "checkId": "CHK-INVENTORY",
+      "result": "pass",
+      "method": "automated-fixture",
+      "observedAt": "2026-12-18T16:16:00+07:00",
+      "note": "The isolated test forced the feature flag on."
+    },
+    {
+      "id": "QA-RC3-HANDHELD-INVENTORY",
+      "buildId": "canal-rc.3",
+      "configurationId": "handheld-controller",
+      "checkId": "CHK-INVENTORY",
+      "result": "pass",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T16:20:00+07:00"
+    },
+    {
+      "id": "QA-RC3-KEY-LOAD",
+      "buildId": "canal-rc.3",
+      "configurationId": "pc-keyboard",
+      "checkId": "CHK-LOAD",
+      "result": "fail",
+      "method": "hands-on",
+      "observedAt": "2026-12-18T16:24:00+07:00",
+      "note": "The new loader returns to the menu before the dock save starts.",
+      "estimatedFixMinutes": 18
+    }
+  ],
+  "fallbackApprovals": [
+    {
+      "id": "APPROVAL-RC1-KEY-RELAY",
+      "buildId": "canal-rc.1",
+      "configurationId": "pc-keyboard",
+      "approvedAt": "2026-12-18T14:30:00+07:00",
+      "validForSessionId": "FRIDAY-PLAYTEST",
+      "approvedRouteIds": [
+        "route-market-relay"
+      ],
+      "requestIds": [
+        "RQ-RELAY-RESTART"
+      ],
+      "evidenceIds": [
+        "QA-RC1-KEY-LOAD",
+        "QA-RC1-KEY-RELAY"
+      ],
+      "note": "Approved for the relay task. The newer quick-swap inventory is unavailable in this build."
+    }
+  ]
+}

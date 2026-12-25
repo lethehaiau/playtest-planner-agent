@@ -1,0 +1,377 @@
+{
+  "source": "Synthetic gameplay research queue and production booking",
+  "participants": [
+    {
+      "id": "P-N01",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N02",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N03",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N04",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N05",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N06",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N07",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-N08",
+      "tags": [
+        "first-time"
+      ]
+    },
+    {
+      "id": "P-R01",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    },
+    {
+      "id": "P-R02",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    },
+    {
+      "id": "P-R03",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    },
+    {
+      "id": "P-R04",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    },
+    {
+      "id": "P-R05",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    },
+    {
+      "id": "P-R06",
+      "tags": [
+        "returning",
+        "used-original-inventory"
+      ]
+    }
+  ],
+  "researchRequests": [
+    {
+      "id": "RQ-MARKET-MARKER",
+      "title": "First-time market wayfinding",
+      "shortTitle": "Market navigation",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "district-arrival",
+        "market-route"
+      ],
+      "observe": "Record the player's first turn and whether they reference the market sign before turning.",
+      "neutralDebriefPrompt": "What made you take that route?",
+      "firstExposureGroup": "early-navigation",
+      "firstExposureSegmentId": "market-route",
+      "relevantTicketIds": [
+        "NAV-101"
+      ],
+      "aspectId": "wayfinding",
+      "coreArcIds": [
+        "arrival-to-relay"
+      ]
+    },
+    {
+      "id": "RQ-BATTERY-WARNING",
+      "title": "Does the market warning change the next action?",
+      "shortTitle": "Battery warning",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "market-route",
+        "relay-restart"
+      ],
+      "observe": "Record the first action after the warning and any unaided attempt to resolve it.",
+      "neutralDebriefPrompt": "What did you think the warning was asking you to do?",
+      "startCheckpointId": "CP-DOCK",
+      "relevantTicketIds": [
+        "PWR-201"
+      ],
+      "aspectId": "resource-feedback",
+      "coreArcIds": [
+        "arrival-to-relay"
+      ]
+    },
+    {
+      "id": "RQ-RELAY-RESTART",
+      "title": "Can a player restart the relay unaided?",
+      "shortTitle": "Relay restart",
+      "priority": "must",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "relay-restart"
+      ],
+      "observe": "Record whether the player restarts the relay without a hint and where they hesitate.",
+      "neutralDebriefPrompt": "What did you expect to happen when you used the panel?",
+      "relevantTicketIds": [
+        "PWR-202"
+      ],
+      "aspectId": "interaction-comprehension",
+      "coreArcIds": [
+        "arrival-to-relay"
+      ]
+    },
+    {
+      "id": "RQ-INVENTORY-COMPARE",
+      "title": "Compare quick swap with the earlier inventory",
+      "shortTitle": "Inventory study",
+      "priority": "high",
+      "eligiblePlayerTag": "used-original-inventory",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "supply-stop"
+      ],
+      "observe": "Record whether players find quick swap and which action they attempt first.",
+      "neutralDebriefPrompt": "How did you expect to change equipment here?",
+      "requiredFlag": "inventoryV2",
+      "readinessTerms": ["quick swap", "inventory"],
+      "requiredCheckIds": [
+        "CHK-INVENTORY"
+      ],
+      "relevantTicketIds": [
+        "KIT-301"
+      ],
+      "aspectId": "interaction-comprehension",
+      "coreArcIds": []
+    },
+    {
+      "id": "RQ-UPGRADE-IMPACT",
+      "title": "Do players notice the effect of their upgrade?",
+      "shortTitle": "Upgrade study",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "upgrade-choice",
+        "yard-encounter"
+      ],
+      "observe": "Record the choice and the first moment the player recognizes an effect in combat.",
+      "neutralDebriefPrompt": "What, if anything, did the upgrade change for you?",
+      "requireContinuousPlay": true,
+      "requiredFlag": "upgradeV2",
+      "relevantTicketIds": [
+        "UPG-501",
+        "UPG-502",
+        "COM-402"
+      ],
+      "aspectId": "progression",
+      "coreArcIds": [
+        "upgrade-to-combat"
+      ]
+    },
+    {
+      "id": "RQ-PUMP-TELEGRAPH",
+      "title": "Can players read the tunnel pump warning?",
+      "shortTitle": "Tunnel pump study",
+      "priority": "optional",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "tunnel-route"
+      ],
+      "observe": "Record dodge direction and timing before offering help.",
+      "neutralDebriefPrompt": "What did you expect the pump to do next?",
+      "relevantTicketIds": [
+        "COM-401"
+      ],
+      "aspectId": "encounter-readability",
+      "coreArcIds": []
+    },
+    {
+      "id": "RQ-EXTRACT-BATTERY",
+      "title": "Does an earlier battery decision shape extraction?",
+      "shortTitle": "Battery and extraction",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "district-arrival",
+        "tunnel-route",
+        "relay-restart",
+        "direct-extraction"
+      ],
+      "observe": "Record battery at the pump and exit, and whether it changes the extraction choice.",
+      "neutralDebriefPrompt": "How did your supply choices earlier affect what you did at the exit?",
+      "startCheckpointId": "CP-DOCK",
+      "requireContinuousPlay": true,
+      "relevantTicketIds": [
+        "PWR-203",
+        "EXT-702"
+      ],
+      "aspectId": "resource-decisions",
+      "coreArcIds": [
+        "arrival-to-extraction"
+      ]
+    },
+    {
+      "id": "RQ-BEACON-A-B",
+      "title": "Which beacon cue makes the first route easier to find?",
+      "shortTitle": "Beacon comparison",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 8,
+      "requiredSegmentsInOrder": [
+        "beacon-alley"
+      ],
+      "observe": "Compare unprompted first route choices with identical instructions.",
+      "neutralDebriefPrompt": "What were you looking for at the entrance?",
+      "firstExposureGroup": "early-navigation",
+      "firstExposureSegmentId": "beacon-alley",
+      "variants": [
+        {
+          "id": "amber",
+          "minimumPlannedExposure": 4
+        },
+        {
+          "id": "pulse",
+          "minimumPlannedExposure": 4
+        }
+      ],
+      "relevantTicketIds": [
+        "NAV-102"
+      ],
+      "aspectId": "wayfinding",
+      "coreArcIds": []
+    },
+    {
+      "id": "RQ-HEALING-STASH",
+      "title": "Do players notice the healing pouch at low health?",
+      "shortTitle": "Healing study",
+      "priority": "high",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 4,
+      "requiredSegmentsInOrder": [
+        "supply-stop"
+      ],
+      "observe": "Record whether the player finds healing before receiving a hint.",
+      "neutralDebriefPrompt": "What resources did you notice when you reached the bench?",
+      "startCheckpointId": "CP-YARD",
+      "requiredCheckIds": ["CHK-CHECKPOINT"],
+      "relevantTicketIds": [
+        "SUP-601",
+        "SUP-602"
+      ],
+      "aspectId": "resource-feedback",
+      "coreArcIds": []
+    },
+    {
+      "id": "RQ-WEEKLY-COUNTDOWN",
+      "title": "Do players see the countdown after playing the district?",
+      "shortTitle": "Extraction countdown",
+      "priority": "must",
+      "eligiblePlayerTag": "first-time",
+      "minimumPlannedExposure": 6,
+      "requiredSegmentsInOrder": [
+        "district-arrival",
+        "relay-restart",
+        "direct-extraction"
+      ],
+      "observe": "Record whether the player responds before the timer runs out.",
+      "neutralDebriefPrompt": "What told you how much time you had left?",
+      "startCheckpointId": "CP-DOCK",
+      "requireContinuousPlay": true,
+      "relevantTicketIds": [
+        "EXT-701"
+      ],
+      "aspectId": "pacing",
+      "coreArcIds": [
+        "arrival-to-extraction"
+      ]
+    }
+  ],
+  "weeklyObligations": [
+    {
+      "id": "WEEKLY-CHECKPOINT",
+      "kind": "internal-qa",
+      "checkId": "CHK-CHECKPOINT",
+      "cadence": "weekly"
+    },
+    {
+      "id": "WEEKLY-COUNTDOWN",
+      "kind": "player-observation",
+      "requestId": "RQ-WEEKLY-COUNTDOWN",
+      "cadence": "weekly"
+    }
+  ],
+  "session": {
+    "id": "FRIDAY-PLAYTEST",
+    "gameId": "flood-district",
+    "configurationId": "pc-controller",
+    "candidateBuildId": "canal-rc.2",
+    "allowedBuildIds": [
+      "canal-rc.2"
+    ],
+    "planningAsOf": "2026-12-18T16:35:00+07:00",
+    "verificationCutoffAt": "2026-12-18T17:00:00+07:00",
+    "startsAt": "2026-12-18T17:00:00+07:00",
+    "durationMinutes": 55,
+    "setupMinutes": 5,
+    "debriefMinutes": 10,
+    "bufferMinutes": 5,
+    "qaTesterCount": 1,
+    "participantIds": [
+      "P-N01",
+      "P-N02",
+      "P-N03",
+      "P-N04",
+      "P-N05",
+      "P-N06",
+      "P-N07",
+      "P-N08"
+    ],
+    "researchRequestIds": [
+      "RQ-MARKET-MARKER",
+      "RQ-BATTERY-WARNING",
+      "RQ-RELAY-RESTART",
+      "RQ-PUMP-TELEGRAPH"
+    ],
+    "activeWeeklyObligationIds": []
+  }
+}

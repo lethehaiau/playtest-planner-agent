@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playtest Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="planning.css">
+  <script type="module" src="planning-renderer.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Playtest Planner</span>
+    </div>
+    <details class="session-menu" id="session-menu">
+      <summary aria-label="Session options">Session</summary>
+      <div>
+        <button id="switch-booking" type="button">Next Friday’s playtest</button>
+        <button id="local" type="button">Compare locally</button>
+        <button id="reset" type="button">Reset session</button>
+      </div>
+    </details>
+  </header>
+  <main class="workspace">
+    <header class="brief">
+      <h1>Flood District</h1>
+      <p id="booking" class="muted">Loading playtest…</p>
+    </header>
+    <div class="columns planner-columns">
+      <section class="panel conversation" aria-labelledby="conversation-title">
+        <header class="panel-heading">
+          <h2 id="conversation-title">Conversation</h2>
+        </header>
+        <div class="conversation-stage">
+          <div id="messages" class="messages" role="log" aria-label="Playtest conversation" tabindex="0"></div>
+        </div>
+        <form id="composer" class="composer">
+          <div id="composer-reference" class="composer-reference" hidden>
+            <blockquote id="reference-text"></blockquote>
+            <button id="remove-reference" class="quiet-button" type="button" aria-label="Remove quoted selection">Remove</button>
+          </div>
+          <div class="input-row">
+            <label class="sr-only" for="question">Message the playtest planner</label>
+            <textarea id="question" rows="1" maxlength="1000" placeholder="Ask about the playtest…" required></textarea>
+            <button id="send" class="primary-button send" type="submit">Send</button>
+          </div>
+          <div id="chat-error" class="error-row" hidden>
+            <p id="error" role="alert"></p>
+            <button id="local-fallback" class="quiet-button" type="button">Compare locally</button>
+          </div>
+        </form>
+      </section>
+      <aside class="panel desk" aria-label="Playtest state and history">
+        <header class="panel-heading">
+          <div class="views" aria-label="Playtest views">
+            <button id="state-view" type="button" aria-controls="state-content" aria-pressed="true">State</button>
+            <button id="history-view" type="button" aria-controls="history-content" aria-pressed="false">Plan history</button>
+          </div>
+        </header>
+        <div class="desk-scroll" tabindex="0" aria-label="Playtest details">
+          <div id="state-content">
+            <div class="state-overview">
+              <dl class="metrics">
+                <div><dt>Players</dt><dd id="state-players">—</dd><dd id="state-cohorts" class="metric-note"></dd></div>
+                <div><dt>Session</dt><dd id="state-duration">—</dd></div>
+              </dl>
+              <div class="booking-build"><strong id="state-build"></strong><span id="state-config" class="muted"></span></div>
+              <p id="roster-update" class="roster-update" hidden></p>
+            </div>
+            <section class="state-checks" aria-labelledby="research-title">
+              <h2 id="research-title">Research questions</h2>
+              <ul id="research"></ul>
+            </section>
+            <details class="state-evidence" id="carryover-source" hidden>
+              <summary><span>Carryover</span><small id="carryover-summary"></small></summary>
+              <div id="carryover-details" class="source-content"></div>
+            </details>
+            <details class="state-evidence" id="booking-source">
+              <summary><span>Booking details</span><small id="booking-summary"></small></summary>
+              <dl id="booking-details" class="source-fields source-content"></dl>
+            </details>
+            <details class="state-evidence" id="production-source" hidden>
+              <summary><span>Production chat</span><small id="production-summary"></small></summary>
+              <div id="production-details" class="source-content"></div>
+            </details>
+            <details class="state-evidence" id="engineering-source">
+              <summary><span>Engineering</span><small id="engineering-summary"></small></summary>
+              <div id="engineering-details" class="source-content"></div>
+            </details>
+            <details class="state-evidence" id="qa-source">
+              <summary><span>QA evidence</span><small id="qa-summary"></small></summary>
+              <div id="qa-details" class="source-content"></div>
+            </details>
+          </div>
+          <div id="history-content" hidden>
+            <div id="history-list"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="plan-dialog" class="plan-dialog" aria-labelledby="plan-title">
+    <header class="dialog-heading">
+      <div>
+        <p id="plan-status" class="draft-status"></p>
+        <h2 id="plan-title">Session plan</h2>
+      </div>
+      <button id="close-plan" class="quiet-button" type="button">Close</button>
+    </header>
+    <div id="plan-body" class="dialog-body"></div>
+    <footer id="plan-actions" class="dialog-footer">
+      <button id="quote-draft" class="quiet-button" type="button" hidden>Ask about selection</button>
+      <button id="copy-plan" class="quiet-button" type="button" hidden>Copy handoff</button>
+      <button id="approve" class="primary-button" type="button" hidden>Approve plan</button>
+      <span id="plan-feedback" class="sr-only" role="status"></span>
+    </footer>
+    <div id="selection-menu" class="selection-menu" popover="auto">
+      <button id="question-selection" type="button">Ask about selection</button>
+    </div>
+  </dialog>
+</body>
+</html>

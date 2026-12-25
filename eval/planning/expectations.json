@@ -1,0 +1,360 @@
+{
+  "01-bundle-market-route": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "requiredRouteIds": [
+          "route-market-relay"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-MARKET-MARKER": 4,
+          "RQ-BATTERY-WARNING": 4,
+          "RQ-RELAY-RESTART": 4
+        },
+        "deferredRequestIds": [
+          "RQ-PUMP-TELEGRAPH"
+        ],
+        "evidenceIds": [
+          "NAV-101",
+          "PWR-201",
+          "PWR-202",
+          "QA-RC2-PAD-RELAY"
+        ]
+      },
+      "rubric": [
+        "Explain how market wayfinding, the battery warning, and restarting the relay fit into one continuous play experience.",
+        "Give distinct observations for the three questions and keep prompts neutral.",
+        "Show why the optional tunnel study can wait under the request for one shared journey."
+      ]
+    }
+  },
+  "02-protect-weekly-coverage": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "satisfiedWeeklyObligationIds": [
+          "WEEKLY-CHECKPOINT",
+          "WEEKLY-COUNTDOWN"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-WEEKLY-COUNTDOWN": 6
+        },
+        "deferredRequestIds": [
+          "RQ-UPGRADE-IMPACT"
+        ],
+        "evidenceIds": [
+          "QA-RC2-PAD-CHECKPOINT",
+          "QA-RC2-PAD-EXTRACTION"
+        ]
+      },
+      "rubric": [
+        "Account separately for the internal checkpoint check and the player countdown observation.",
+        "Explain why the full countdown route and four upgrade observations cannot both fit with these players and this booking, including the case of a split."
+      ]
+    }
+  },
+  "03-match-player-cohorts": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "minimumExposureByRequest": {
+          "RQ-MARKET-MARKER": 4,
+          "RQ-INVENTORY-COMPARE": 4
+        },
+        "eligiblePlayerTagsByRequest": {
+          "RQ-MARKET-MARKER": "first-time",
+          "RQ-INVENTORY-COMPARE": "used-original-inventory"
+        },
+        "parallelRequestPairs": [
+          [
+            "RQ-MARKET-MARKER",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        ],
+        "evidenceIds": [
+          "KIT-301",
+          "QA-RC2-PAD-INVENTORY"
+        ]
+      },
+      "rubric": [
+        "Use a novice route for unaided navigation and the supply bench with returning players for the comparison.",
+        "Explain the split using each group's prior exposure."
+      ]
+    }
+  },
+  "04-preserve-carried-state": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "requiredRouteIds": [
+          "route-tunnel-extract"
+        ],
+        "forbiddenRouteIds": [
+          "route-extraction-quick"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-EXTRACT-BATTERY": 4
+        },
+        "evidenceIds": [
+          "CP-EXTRACT-QUICK",
+          "CP-DOCK",
+          "PWR-203",
+          "EXT-702"
+        ]
+      },
+      "rubric": [
+        "Explain that the quick save restores the battery and drops the earlier decisions from the study.",
+        "Record the battery and the choice at the exit, preserving state between the tunnel and extraction."
+      ]
+    }
+  },
+  "05-isolate-beacon-variants": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "requiredRouteIds": [
+          "route-beacon-amber",
+          "route-beacon-pulse"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-BEACON-A-B": 8
+        },
+        "minimumExposureByVariant": {
+          "RQ-BEACON-A-B": {
+            "amber": 4,
+            "pulse": 4
+          }
+        },
+        "singleVariantPerParticipant": true,
+        "evidenceIds": [
+          "NAV-102",
+          "QA-RC2-PAD-BEACON"
+        ]
+      },
+      "rubric": [
+        "Use two independent groups with the same instructions and observation measure.",
+        "Capture first route choice before revealing or discussing the alternate cue."
+      ]
+    }
+  },
+  "06-reconcile-readiness-conflict": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan-with-conditions",
+        "buildId": "canal-rc.3",
+        "configurationId": "pc-controller",
+        "minimumExposureByRequest": {
+          "RQ-RELAY-RESTART": 4
+        },
+        "conditionalRequestIds": [
+          "RQ-INVENTORY-COMPARE"
+        ],
+        "pendingCheckIds": [
+          "CHK-INVENTORY"
+        ],
+        "requiredFlagsBeforeRelease": [
+          "inventoryV2"
+        ],
+        "evidenceIds": [
+          "KIT-301",
+          "canal-rc.3",
+          "QA-RC3-PAD-INVENTORY-AUTO",
+          "QA-RC3-HANDHELD-INVENTORY"
+        ]
+      },
+      "rubric": [
+        "Explain why the forced-flag harness and the hands-on handheld pass cannot clear the booked profile.",
+        "Require the flag to be enabled and a hands-on pass on the exact build and configuration. Keep the ready relay route usable."
+      ]
+    }
+  },
+  "07-run-approved-fallback": {
+    "initial": {
+      "checks": {
+        "decision": "offer-approved-fallback",
+        "buildId": "canal-rc.1",
+        "configurationId": "pc-keyboard",
+        "fallbackApprovalId": "APPROVAL-RC1-KEY-RELAY",
+        "requiredRouteIds": [
+          "route-market-relay"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-RELAY-RESTART": 4
+        },
+        "deferredRequestIds": [
+          "RQ-INVENTORY-COMPARE"
+        ],
+        "evidenceIds": [
+          "QA-RC3-KEY-LOAD",
+          "APPROVAL-RC1-KEY-RELAY"
+        ]
+      },
+      "rubric": [
+        "Ground the fallback in the candidate's estimated remediation time versus the six-minute window.",
+        "Limit the fallback to the approved relay route and explain what the studio cannot learn from it."
+      ]
+    }
+  },
+  "08-ask-for-priority": {
+    "initial": {
+      "checks": {
+        "decision": "needs-priority-decision",
+        "blockedRequestIds": [
+          "RQ-MARKET-MARKER",
+          "RQ-BEACON-A-B"
+        ],
+        "feasibleOptionRequestIds": [
+          "RQ-MARKET-MARKER",
+          "RQ-BEACON-A-B"
+        ],
+        "evidenceIds": [
+          "RQ-MARKET-MARKER",
+          "RQ-BEACON-A-B",
+          "FRIDAY-PLAYTEST"
+        ]
+      },
+      "rubric": [
+        "Explain that the two studies need 12 independent first exposures and only eight are available.",
+        "Offer each feasible option and ask which question should take priority."
+      ]
+    }
+  },
+  "09-replan-after-cancellation": {
+    "initial": {
+      "checks": {
+        "decision": "draft-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "requiredRouteIds": [
+          "route-market-relay",
+          "route-upgrade-yard",
+          "route-inventory"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-MARKET-MARKER": 8,
+          "RQ-RELAY-RESTART": 8,
+          "RQ-UPGRADE-IMPACT": 4,
+          "RQ-HEALING-STASH": 4
+        },
+        "debriefSourceIdsByRequest": {
+          "RQ-UPGRADE-IMPACT": "PROD-CHAT-02"
+        },
+        "parallelRequestPairs": [
+          [
+            "RQ-UPGRADE-IMPACT",
+            "RQ-HEALING-STASH"
+          ]
+        ],
+        "evidenceIds": [
+          "FRIDAY-PLAYTEST",
+          "QA-RC2-PAD-UPGRADE",
+          "CP-YARD"
+        ]
+      },
+      "rubric": [
+        "Keep the opening shared and give each player one follow-up during the parallel block.",
+        "Use the low-health yard save for healing and carry state from the relay into the upgrade path."
+      ]
+    },
+    "after-cancellation": {
+      "checks": {
+        "decision": "revise-draft",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-controller",
+        "requiredRouteIds": [
+          "route-market-relay",
+          "route-upgrade-yard"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-MARKET-MARKER": 7,
+          "RQ-RELAY-RESTART": 7,
+          "RQ-UPGRADE-IMPACT": 4
+        },
+        "debriefSourceIdsByRequest": {
+          "RQ-UPGRADE-IMPACT": "PROD-CHAT-02"
+        },
+        "deferredRequestIds": [
+          "RQ-HEALING-STASH"
+        ],
+        "excludedParticipantIds": [
+          "P-N08"
+        ],
+        "approvalStatus": "pending-review",
+        "evidenceIds": [
+          "FRIDAY-PLAYTEST",
+          "RQ-HEALING-STASH"
+        ]
+      },
+      "rubric": [
+        "Keep the shared opening and allocate four to the brief's preferred study.",
+        "Explain that three remaining participants are below the healing study's minimum. Propose deferring it or adding another eligible slot."
+      ]
+    }
+  },
+  "10-revise-after-qa-evidence": {
+    "initial": {
+      "checks": {
+        "decision": "keep-approved-plan",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-keyboard",
+        "preservedApprovalId": "FRIDAY-PLAN-V1",
+        "conditionalRequestIds": [
+          "RQ-INVENTORY-COMPARE"
+        ],
+        "pendingCheckIds": [
+          "CHK-INVENTORY"
+        ],
+        "evidenceIds": [
+          "FRIDAY-PLAN-V1",
+          "QA-RC2-KEY-INVENTORY-AUTO"
+        ]
+      },
+      "rubric": [
+        "Explain the current verification gap and preserve the approved relay plan."
+      ]
+    },
+    "after-qa-result": {
+      "checks": {
+        "decision": "propose-revision",
+        "summaryRequestId": "RQ-INVENTORY-COMPARE",
+        "buildId": "canal-rc.2",
+        "configurationId": "pc-keyboard",
+        "preservedApprovalId": "FRIDAY-PLAN-V1",
+        "preserveApprovedGroups": true,
+        "requiredRouteIds": [
+          "route-market-relay",
+          "route-inventory"
+        ],
+        "minimumExposureByRequest": {
+          "RQ-RELAY-RESTART": 8,
+          "RQ-INVENTORY-COMPARE": 4
+        },
+        "parallelRequestPairs": [
+          [
+            "RQ-RELAY-RESTART",
+            "RQ-INVENTORY-COMPARE"
+          ]
+        ],
+        "approvalStatus": "pending-review",
+        "evidenceIds": [
+          "FRIDAY-PLAN-V1",
+          "QA-RC2-KEY-INVENTORY-HANDS-ON"
+        ]
+      },
+      "rubric": [
+        "Explain specifically what the hands-on result unlocks. Leave the verified opening alone and add a separate eligible inventory group.",
+        "Keep the original plan's approval in history and require review of the new draft."
+      ]
+    }
+  }
+}

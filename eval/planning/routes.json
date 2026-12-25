@@ -1,0 +1,319 @@
+{
+  "source": "Synthetic map, checkpoints, and moderator route catalog",
+  "segments": [
+    {
+      "id": "district-arrival",
+      "name": "Arrive at the dock",
+      "start": "dock",
+      "end": "district-entry",
+      "playMinutes": {
+        "typical": 4,
+        "upper": 5
+      },
+      "requiredCheckIds": [
+        "CHK-LOAD"
+      ],
+      "notes": "Starts the authored expedition. The dock loadout seeds a low-battery run."
+    },
+    {
+      "id": "market-route",
+      "name": "Cross the market",
+      "start": "district-entry",
+      "end": "relay-approach",
+      "playMinutes": {
+        "typical": 5,
+        "upper": 7
+      },
+      "requiredCheckIds": [
+        "CHK-LOAD"
+      ],
+      "notes": "The fork, the sign, and the battery warning occur in this order on the authored route."
+    },
+    {
+      "id": "tunnel-route",
+      "name": "Cross the flooded tunnel",
+      "start": "district-entry",
+      "end": "relay-approach",
+      "playMinutes": {
+        "typical": 7,
+        "upper": 9
+      },
+      "requiredCheckIds": [
+        "CHK-LOAD"
+      ],
+      "notes": "The pump requires a route choice that drains battery during continuous play."
+    },
+    {
+      "id": "relay-restart",
+      "name": "Restart the relay",
+      "start": "relay-approach",
+      "end": "relay-restored",
+      "playMinutes": {
+        "typical": 5,
+        "upper": 7
+      },
+      "requiredCheckIds": [
+        "CHK-RELAY"
+      ],
+      "notes": "The relay unlocks the upgrade and extraction paths."
+    },
+    {
+      "id": "upgrade-choice",
+      "name": "Choose an upgrade",
+      "start": "relay-restored",
+      "end": "upgrade-equipped",
+      "playMinutes": {
+        "typical": 4,
+        "upper": 6
+      },
+      "requiredCheckIds": [
+        "CHK-UPGRADE"
+      ],
+      "notes": "The choice carries into the yard."
+    },
+    {
+      "id": "yard-encounter",
+      "name": "Fight in the yard",
+      "start": "upgrade-equipped",
+      "end": "yard-clear",
+      "playMinutes": {
+        "typical": 5,
+        "upper": 7
+      },
+      "requiredCheckIds": [
+        "CHK-UPGRADE"
+      ],
+      "notes": "A vulnerable enemy is placed early so the player can see the upgrade take effect."
+    },
+    {
+      "id": "supply-stop",
+      "name": "Explore the supply bench",
+      "start": "yard-clear",
+      "end": "supplies-checked",
+      "playMinutes": {
+        "typical": 3,
+        "upper": 5
+      },
+      "requiredCheckIds": [
+        "CHK-LOAD"
+      ],
+      "notes": "The start save seeds a gear loadout and a low health state. The new inventory requires inventoryV2 and its own QA check."
+    },
+    {
+      "id": "direct-extraction",
+      "name": "Take the direct exit",
+      "start": "relay-restored",
+      "end": "extracted",
+      "playMinutes": {
+        "typical": 6,
+        "upper": 8
+      },
+      "requiredCheckIds": [
+        "CHK-EXTRACTION"
+      ],
+      "notes": "The exit countdown runs while the current battery still affects the player's options."
+    },
+    {
+      "id": "ridge-extraction",
+      "name": "Extract along the ridge",
+      "start": "supplies-checked",
+      "end": "extracted",
+      "playMinutes": {
+        "typical": 6,
+        "upper": 9
+      },
+      "requiredCheckIds": [
+        "CHK-EXTRACTION"
+      ],
+      "notes": "Runs the exit countdown after the full route through the yard and supplies."
+    },
+    {
+      "id": "beacon-alley",
+      "name": "Find the alley relay",
+      "start": "district-entry",
+      "end": "relay-approach",
+      "playMinutes": {
+        "typical": 5,
+        "upper": 8
+      },
+      "requiredCheckIds": [
+        "CHK-BEACON"
+      ],
+      "notes": "Run with exactly one assigned beacon variant and hide the other."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP-DOCK",
+      "location": "dock",
+      "loadMinutes": 0,
+      "state": {
+        "batteryPercent": 38,
+        "healthPercent": 100
+      },
+      "notes": "Authored expedition start. Initial load is included in setup."
+    },
+    {
+      "id": "CP-ENTRY",
+      "location": "district-entry",
+      "loadMinutes": 0,
+      "state": {
+        "batteryPercent": 38,
+        "healthPercent": 100
+      },
+      "notes": "Prepared before seating. No signage or beacon exposure before play starts."
+    },
+    {
+      "id": "CP-RELAY",
+      "location": "relay-restored",
+      "loadMinutes": 3,
+      "state": {
+        "batteryPercent": 72,
+        "healthPercent": 100
+      },
+      "notes": "Skips the earlier route choices. A continuous player at the same location can instead keep their state without a reload."
+    },
+    {
+      "id": "CP-YARD",
+      "location": "yard-clear",
+      "loadMinutes": 3,
+      "requiredCheckIds": [
+        "CHK-CHECKPOINT"
+      ],
+      "state": {
+        "batteryPercent": 72,
+        "healthPercent": 45
+      },
+      "notes": "Seeds two gear cards plus low health for the supply bench study."
+    },
+    {
+      "id": "CP-EXTRACT-QUICK",
+      "location": "relay-restored",
+      "loadMinutes": 2,
+      "state": {
+        "batteryPercent": 100,
+        "healthPercent": 100
+      },
+      "notes": "Convenience save. It fills the battery and skips the approach."
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-market-relay",
+      "checkpointId": "CP-DOCK",
+      "segmentIds": [
+        "district-arrival",
+        "market-route",
+        "relay-restart"
+      ]
+    },
+    {
+      "id": "route-tunnel-relay",
+      "checkpointId": "CP-DOCK",
+      "segmentIds": [
+        "district-arrival",
+        "tunnel-route",
+        "relay-restart"
+      ]
+    },
+    {
+      "id": "route-market-extract",
+      "checkpointId": "CP-DOCK",
+      "segmentIds": [
+        "district-arrival",
+        "market-route",
+        "relay-restart",
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "route-tunnel-extract",
+      "checkpointId": "CP-DOCK",
+      "segmentIds": [
+        "district-arrival",
+        "tunnel-route",
+        "relay-restart",
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "route-full-market",
+      "checkpointId": "CP-DOCK",
+      "segmentIds": [
+        "district-arrival",
+        "market-route",
+        "relay-restart",
+        "upgrade-choice",
+        "yard-encounter",
+        "supply-stop",
+        "ridge-extraction"
+      ]
+    },
+    {
+      "id": "route-upgrade-yard",
+      "checkpointId": "CP-RELAY",
+      "segmentIds": [
+        "upgrade-choice",
+        "yard-encounter"
+      ],
+      "mayContinueFromLocation": "relay-restored"
+    },
+    {
+      "id": "route-inventory",
+      "checkpointId": "CP-YARD",
+      "segmentIds": [
+        "supply-stop"
+      ]
+    },
+    {
+      "id": "route-extraction-quick",
+      "checkpointId": "CP-EXTRACT-QUICK",
+      "segmentIds": [
+        "direct-extraction"
+      ]
+    },
+    {
+      "id": "route-beacon-amber",
+      "checkpointId": "CP-ENTRY",
+      "segmentIds": [
+        "beacon-alley"
+      ],
+      "beaconVariant": "amber"
+    },
+    {
+      "id": "route-beacon-pulse",
+      "checkpointId": "CP-ENTRY",
+      "segmentIds": [
+        "beacon-alley"
+      ],
+      "beaconVariant": "pulse"
+    }
+  ],
+  "coreArcs": [
+    {
+      "id": "arrival-to-relay",
+      "requiredSegmentsInOrder": [
+        "district-arrival",
+        "relay-restart"
+      ],
+      "minimumPlannedExposure": 4
+    },
+    {
+      "id": "upgrade-to-combat",
+      "requiredSegmentsInOrder": [
+        "upgrade-choice",
+        "yard-encounter"
+      ],
+      "minimumPlannedExposure": 4
+    },
+    {
+      "id": "arrival-to-extraction",
+      "requiredSegmentsInOrder": [
+        "district-arrival",
+        "relay-restart",
+        "direct-extraction"
+      ],
+      "minimumPlannedExposure": 4
+    }
+  ]
+}
