@@ -1,43 +1,73 @@
-# Flood District playtest planner
+# Flood District Playtest Planner
 
-An interview demo for a fictional game studio. The QA lead compares plans for a booked player session and reviews the internal checks that make each route ready.
+A demo agent for a fictional game studio. It helps the QA lead turn engineering changes, QA results, gameplay research questions, and a fixed player roster into a feasible playtest plan.
 
-## Run the planner
+![Playtest Planner showing a comparison of three plans and the current booking](docs/playtest-planner.png)
 
-Use Node.js 22.19 or newer. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` for live chat and comparisons. The default model is `deepseek/deepseek-v4.1-flash`. Set `OPENROUTER_MODEL` to override it with a compatible model available in your environment. **Session → Compare locally** uses the same simulator and works offline.
+*The eight-player booking compared in local mode.*
+
+## Run the demo
+
+Requires Node.js 22.19 or later and a desktop environment for Electron.
 
 ```sh
+git clone https://github.com/lethehaiau/playtest-planner-agent.git
+cd playtest-planner-agent
 npm ci
+```
+
+For live chat and agent-generated candidates, copy `.env.example` to `.env` and set `OPENROUTER_API_KEY`. The default model is `deepseek/deepseek-v4.1-flash`. Override it with `OPENROUTER_MODEL` if needed.
+
+```sh
+cp .env.example .env
 npm run gui
 ```
 
-For a fresh rehearsal on macOS or Linux, use an empty temporary profile with `npm run gui -- --user-data-dir="$(mktemp -d)"`.
+The app also works without an API key for local plan comparisons. Choose **Session → Compare locally**.
 
-1. Review **State** for the first-time and returning player counts, the research questions, and which build is booked. Expand **Engineering** for manifests and tickets, **QA evidence** for matching and historical runs, and **Production chat** for the producer’s debrief request.
-2. Send “Draft Friday’s playtest plan.” Chat shows each candidate check as it runs, then posts the ranked comparison. Click a row to inspect routes, exposure, QA evidence, and the score breakdown. Approve the recommended plan from this dialog.
-3. Send “One player canceled. Recompare the plans.” The seven-player recommendation keeps the shared opening and prioritizes the upgrade study. Approve this revision to save why the healing study was deferred. Ask “What if one player cancels?” to preview the change before updating the booking.
-4. Open **Session → Next Friday’s playtest**. Expand **Carryover** in State, or ask “What did we leave open last Friday, and why?” Open the cited revision to see the earlier decision. Then ask “Inspect the prior approved healing deferral and the current build’s QA for that study. Then draft and compare this Friday’s plans.” Expand **Tool trace** to follow what the agent read and checked.
-
-To ask about a specific line, select text in a plan dialog and choose **Ask about selection**. The quoted text stays attached to the next message.
-
-## Verify the planner
+To start with empty approval history on macOS or Linux, run:
 
 ```sh
-npm run eval:planning
-npm run eval:planning -- --live
-npm run eval:planning -- --live --conversation
-npm run eval:planning -- --live --chat
-npm run eval:planning -- --live --memory
-npm run eval:planning -- --tools
-npm run typecheck
+npm run gui -- --user-data-dir="$(mktemp -d)"
 ```
 
-The [fixture guide](eval/planning/README.md) describes the ten cases and the scoring policy. The [simulator](src/planning-simulator.ts) checks structured candidates. The [Pi agent](src/planning-agent.ts) receives route-step options derived from the current catalog and brief, chooses player groups and study assignments, submits alternatives, and reads their diagnostics. The app ranks the checked candidates and explains the winner. The exposure buffer measures how many scheduled observations the plan can lose before falling below a target.
+## Walkthrough
 
-In side chat, expand **Sources** to see the records behind an answer. The app reads QA readiness, Production instructions, approvals, carryover, and planning figures from source records. It checks fact references and source IDs before displaying the reply. If a live planning request reaches its run limits, the app labels and displays a locally checked comparison. If the provider is unavailable, use **Session → Compare locally** or configure a compatible model through `OPENROUTER_MODEL`.
+1. **Read State.** Review the booked players, 55-minute session, research questions, and build. Expand Engineering, QA evidence, and Production chat to see the underlying records.
+2. **Draft a plan.** Ask “Draft Friday’s playtest plan.” The expected recommendation covers four research questions in 52 minutes. Click an option to inspect the groups, routes, timing, score, and QA evidence. Approve the recommendation.
+3. **Replan.** Send “One player canceled. Recompare the plans.” The seven-player recommendation covers three questions and defers the healing study. Approve the revised plan. In offline mode, use the **Compare locally** recovery button after submitting the cancellation.
+4. **Continue next week.** Open **Session → Next Friday’s playtest**. Expand Carryover or ask “What did we leave open last Friday, and why?” Then ask “Inspect the prior approved healing deferral and the current build’s QA for that study. Then draft and compare this Friday’s plans.” With the new roster and matching QA evidence, four questions fit again.
 
-Electron saves approved revision snapshots and study dispositions in `playtest-data/memory.sqlite` under its local `userData` directory. **Reset session** starts a fresh conversation and keeps the approval history. Drafts, previews, and chat stay in the running session. Carryover is limited to studies the current brief permits, and the simulator checks them against the current roster and QA results.
+Select text in a plan and choose **Ask about selection** to ask about a particular detail. Expand **Tool trace** to inspect the agent's calls. Use **Copy handoff** after approval.
+
+## How it works
+
+- [Agent loop](src/planning-agent.ts) uses Pi Agent Core to inspect evidence, propose candidates, simulate them, and finish the comparison.
+- [Simulator](src/planning-simulator.ts) checks routes, session duration, participant eligibility, coverage, and QA evidence for the exact build and configuration. [Comparison logic](src/planning-comparison.ts) ranks the checked options.
+- [Memory](src/planning-memory.ts) stores approved plans and deferred studies in local SQLite. **Reset session** clears the current conversation and preserves approvals.
+- [Fixtures and evaluation](eval/planning/README.md) include synthetic engineering, production, QA, and route records, with ten scenarios and twelve planning turns.
+
+## Evaluation
+
+Run the deterministic comparison and scripted guardrail tests without a model key:
+
+```sh
+npm run typecheck
+npm run eval:planning
+```
+
+With an OpenRouter key, run the live agent checks:
+
+```sh
+npm run eval:planning -- --live --case 09-replan-after-cancellation
+npm run eval:planning -- --live --conversation --chat --memory
+npm run eval:planning -- --live
+```
+
+All 12 local planning turns passed, along with the chat, memory, and tool guardrail checks. The recorded full V4.1 Flash live run passed 9 of 12 turns. Both main demo planning turns and factual chat passed, and the carryover replay passed on retry.
 
 ## Assumptions and limits
 
-All game, player, and source records are synthetic. The simulator estimates planned exposure, route time, and readiness using those records and the stated rules. The scores are planning measures and player observations still require a real playtest. Human approval is required before copying a handoff. Free-form chat uses citation validation and selected typed fact checks, with human review for other claims.
+All game and studio records are synthetic. Route times and minimum player counts are planning assumptions. The scores describe planned coverage. Actual player observations come from a real playtest.
+
+The app requires QA lead approval for the handoff. Free-form answers use source ID validation and selected factual checks. The local comparison is available if the live model reaches its limits or the provider is unavailable.

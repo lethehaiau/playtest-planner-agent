@@ -3,6 +3,9 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
+playtest-data/
+*.sqlite
+*.sqlite-*
 .env
 .env.*
 !.env.example
